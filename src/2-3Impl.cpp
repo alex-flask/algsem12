@@ -224,8 +224,21 @@ Node* remove(Node* root, int key)
 
     return root;
 }
-//TODO:
-Node* find(Node* root, int key);
+Node* find(Node* root, int key)
+{
+    while (root != nullptr) {
+        int i = 0;
+        while (i < root->count && root->keys[i] < key)
+            i++;
+
+        if (i < root->count && root->keys[i] == key)
+            return root;
+
+        root = root->children[i];
+    }
+
+    return nullptr;
+}
 void printStats(Node* root)
 {
     Stats stats;
