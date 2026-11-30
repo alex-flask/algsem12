@@ -1,3 +1,6 @@
+#include "../include/2-3.h"
+
+#include <iostream>
 
 
 namespace
@@ -205,7 +208,10 @@ void collectStats(Node* node, Stats& stats, int depth)
 }
 
 //TODO: 
-Node* insert(Node* root, int key);
+Node* insert(Node* root, int /*key*/)
+{
+    return root;
+}
 Node* remove(Node* root, int key)
 {
     if (root == nullptr)
